@@ -1,20 +1,19 @@
-import os
+try:
+    from backend_test_homework import practicum
+except ImportError:
+    raise AssertionError('Модуль `practicum` не обнаружен.')
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-dir_files = [filename.lower() for filename in os.listdir(BASE_DIR)]
+EXPECTED_FUNC_NAME = 'say_hello'
 
-files_list = ['program.py', 'readme.md']
+def test_say_hello_exists():
+    assert hasattr(practicum, EXPECTED_FUNC_NAME), (
+        f'Функция `{EXPECTED_FUNC_NAME}` не обнаружена в модуле `practicum`')
 
-
-def test_program():
-    for filename in files_list:
-        assert filename in dir_files, f'Файл `{filename}` не найден.'
-
+def test_say_hello_run_without_exceptions():
     try:
-        import program
-    except Exception as e:
-        assert False, (
-            'Не удалось запустить `program.py`. '
-            'Исправьте в нем ошибки:\n'
-            f'{e}'
+        practicum.say_hello()
+    except Exception as error:
+        raise AssertionError(
+            f'При запуске функции `{EXPECTED_FUNC_NAME}` возникло '
+            f'исключение: {type(error).__name__}: {error}`'
         )
